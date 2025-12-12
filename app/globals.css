@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 
+ * Koncept House Color Theme
+ * Primary: #BAA68E (warm beige/tan)
+ * Background: #F5F0EB (light cream)
+ * Accent: #D4C4B0 (lighter beige)
+ */
+
+:root {
+  /* Background & Foreground */
+  --background: #F5F0EB;
+  --foreground: #2D2A26;
+  
+  /* Cards */
+  --card: #FFFFFF;
+  --card-foreground: #2D2A26;
+  
+  /* Popover */
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2A26;
+  
+  /* Primary - Main brand color #BAA68E */
+  --primary: #BAA68E;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary */
+  --secondary: #E8E0D5;
+  --secondary-foreground: #2D2A26;
+  
+  /* Muted */
+  --muted: #E8E0D5;
+  --muted-foreground: #7A746B;
+  
+  /* Accent - Lighter version for highlights */
+  --accent: #D4C4B0;
+  --accent-foreground: #2D2A26;
+  
+  /* Destructive */
+  --destructive: #DC3545;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Border & Input */
+  --border: #D4C4B0;
+  --input: #E8E0D5;
+  --ring: #BAA68E;
+  
+  /* Chart colors */
+  --chart-1: #BAA68E;
+  --chart-2: #A69580;
+  --chart-3: #8C7B6A;
+  --chart-4: #D4C4B0;
+  --chart-5: #E8E0D5;
+  
+  /* Radius */
+  --radius: 0.75rem;
+  
+  /* Sidebar */
+  --sidebar: #BAA68E;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #2D2A26;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #A69580;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #A69580;
+  --sidebar-ring: #D4C4B0;
+}
+
+.dark {
+  --background: #1A1816;
+  --foreground: #F5F0EB;
+  --card: #2D2A26;
+  --card-foreground: #F5F0EB;
+  --popover: #2D2A26;
+  --popover-foreground: #F5F0EB;
+  --primary: #BAA68E;
+  --primary-foreground: #1A1816;
+  --secondary: #3D3834;
+  --secondary-foreground: #F5F0EB;
+  --muted: #3D3834;
+  --muted-foreground: #A69580;
+  --accent: #4D4640;
+  --accent-foreground: #F5F0EB;
+  --destructive: #DC3545;
+  --destructive-foreground: #FFFFFF;
+  --border: #3D3834;
+  --input: #3D3834;
+  --ring: #BAA68E;
+  --sidebar: #2D2A26;
+  --sidebar-foreground: #F5F0EB;
+  --sidebar-primary: #BAA68E;
+  --sidebar-primary-foreground: #1A1816;
+  --sidebar-accent: #3D3834;
+  --sidebar-accent-foreground: #F5F0EB;
+  --sidebar-border: #3D3834;
+  --sidebar-ring: #BAA68E;
+}
+
+@theme inline {
+  --font-sans: "Montserrat", system-ui, sans-serif;
+
+  /* Koncept Brand Colors */
+  --color-koncept-primary: #BAA68E;
+  --color-koncept-light: #D4C4B0;
+  --color-koncept-dark: #8C7B6A;
+  --color-koncept-cream: #F5F0EB;
+  --color-success: #7adb4d;
+  --color-warning: #ffd952;
+
+  --radius: 0.75rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom Koncept styles */
+.koncept-button {
+  background-color: #BAA68E;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.koncept-button:hover {
+  background-color: #A69580;
+}
+
+.koncept-card {
+  background-color: #D4C4B0;
+  border-color: #BAA68E;
+}
+
+.koncept-accent {
+  background-color: #F5F0EB;
+}
